@@ -327,7 +327,11 @@
                         </page>
 
                         <page string="Actions" name="actions">
-                            <field name="task_ids" context="{'default_change_id': id, 'default_affected_model_ids': default_affected_model_ids, 'default_affected_project_ids': default_affected_project_ids}">
+                            <field name="project_id" invisible="1"/>
+                            <div class="alert alert-info" role="alert" invisible="project_id">
+                                <i class="fa fa-info-circle me-1"/>Submit the request first: actions can be added once it has been submitted.
+                            </div>
+                            <field name="task_ids" readonly="not project_id" context="{'default_change_id': id, 'default_affected_model_ids': default_affected_model_ids, 'default_affected_project_ids': default_affected_project_ids}">
                                 <list editable="bottom" decoration-danger="is_overdue" default_order="hierarchy_sort_key">
                                     <button name="action_open_ec_task_form" type="object"
                                             icon="fa-external-link" title="Open"/>
@@ -346,6 +350,7 @@
                                     <field name="is_overdue" column_invisible="1"/>
                                     <field name="hierarchy_sort_key" column_invisible="1"/>
                                     <field name="evidence_count" optional="show"/>
+                                    <field name="ec_check_progress" optional="show"/>
                                 </list>
                             </field>
                         </page>
@@ -372,7 +377,7 @@
         <field name="name">engineering.change.list</field>
         <field name="model">engineering.change</field>
         <field name="arch" type="xml">
-            <list string="Engineering Changes" js_class="jacon_core_list" decoration-danger="has_overdue_action">
+            <list string="Engineering Changes" js_class="jacon_core_list" class="o_jacon_cell_select o_jacon_column_order" decoration-danger="has_overdue_action">
                 <field name="name"/>
                 <field name="title"/>
                 <field name="request_type" widget="badge"/>
