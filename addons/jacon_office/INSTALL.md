@@ -1,6 +1,7 @@
 # Hướng dẫn cài đặt Office Documents lên production
 
-Áp dụng cho `jacon_office`, `jacon_office_project` và `onlyoffice_odoo`, trên máy chạy docker compose
+Áp dụng cho `jacon_office`, các addon keo `jacon_office_project`, `jacon_office_engineering_change`,
+`jacon_office_product_support` và `onlyoffice_odoo`, trên máy chạy docker compose
 giống repo này. Chỗ nào khác với production của bạn thì điều chỉnh. Kiến trúc và quyền: xem
 `docs/Office_Documents_TechSpec.md` (chỉ có trên máy dev, thư mục `docs/` bị `.gitignore`).
 
@@ -81,10 +82,12 @@ server {
 ## 5. Cài vào Odoo
 
 1. Apps, Update Apps List.
-2. Cài `onlyoffice_odoo` trước, rồi **Office Documents** (`jacon_office`); `jacon_office_project` tự cài theo.
+2. Cài `onlyoffice_odoo` trước, rồi **Office Documents** (`jacon_office`); các addon keo (`jacon_office_project`,
+   `jacon_office_engineering_change`, `jacon_office_product_support`) tự cài theo khi module tương ứng đã có.
+   Nếu `jacon_office` đã cài từ trước mà EC hoặc Product Support được cài sau, cài thêm addon keo tương ứng ở Apps.
    Hoặc dòng lệnh, rồi khởi động lại:
    ```
-   docker compose exec -T -u odoo odoo odoo -d <db> -i onlyoffice_odoo,jacon_office,jacon_office_project --stop-after-init --http-port=8899 --gevent-port=8902
+   docker compose exec -T -u odoo odoo odoo -d <db> -i onlyoffice_odoo,jacon_office,jacon_office_project,jacon_office_engineering_change,jacon_office_product_support --stop-after-init --http-port=8899 --gevent-port=8902
    docker compose restart odoo
    ```
 3. **Settings, ONLYOFFICE**, điền:
@@ -123,6 +126,8 @@ server {
 ## 6. Kiểm tra sau khi cài
 
 1. Mở một Project, tab **Documents**, **+ Document**, Save and Edit: trình soạn mở ở tab mới.
+   Cũng có tab **Documents** trên Engineering Change (chỉ hiện sau khi Submit, khi đã có Request No)
+   và trên Product Support request.
 2. Gõ vài chữ, đóng tab (Rev vẫn là 1, trạng thái Draft). Bấm Submit, rồi bằng tài khoản Manager bấm Approve:
    tài liệu thành Released, biểu tượng đồng hồ hiện Rev 1.
 3. Biểu tượng mắt mở được PDF.

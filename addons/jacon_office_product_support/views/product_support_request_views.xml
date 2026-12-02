@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_product_support_request_form_office_documents" model="ir.ui.view">
+        <field name="name">product.support.request.form.inherit.office.documents</field>
+        <field name="model">product.support.request</field>
+        <field name="inherit_id" ref="jacon_product_support.view_product_support_request_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='documents']" position="after">
+                <page name="office_documents" string="Documents" invisible="not id">
+                    <field name="office_document_count" widget="jacon_office_documents" nolabel="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
