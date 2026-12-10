@@ -14,6 +14,13 @@
                 </t>
             </select>
         </div>
+        <div class="form-check d-flex align-items-center gap-1 mb-0 me-2"
+             title="When copying selected cells (Ctrl+C), put the column titles on the first line">
+            <input id="pnm_copy_with_header" type="checkbox" class="form-check-input mt-0"
+                   t-att-checked="pnmState.copyWithHeader"
+                   t-on-change="onCopyWithHeaderChange"/>
+            <label class="form-check-label text-muted small mb-0" for="pnm_copy_with_header">Copy with header</label>
+        </div>
     </t>
 
 </templates>

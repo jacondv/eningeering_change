@@ -5,6 +5,7 @@ import { useState, onWillStart, onMounted } from "@odoo/owl";
 import { useService } from "@web/core/utils/hooks";
 import { ListController } from "@web/views/list/list_controller";
 import { jaconCoreListView } from "@jacon_core/list/left_align_number_list_view";
+import { getCopyWithHeader, setCopyWithHeader } from "@jacon_core/list/cell_select_list_view";
 
 // Remembered per-browser (not per-user record) so switching it doesn't
 // touch the DB - same idea as part_management_page's own column widths/
@@ -23,6 +24,9 @@ export class PnmPartNumberListController extends ListController {
         this.pnmState = useState({
             currencies: [],
             displayCurrencyId: this._loadStoredDisplayCurrencyId(),
+            // Ctrl+C on selected cells (jacon_core cell selection) puts the
+            // column titles on the first line unless this is unticked.
+            copyWithHeader: getCopyWithHeader(this.props.resModel),
         });
         onWillStart(async () => {
             this.pnmState.currencies = await this.orm.searchRead(
@@ -50,6 +54,11 @@ export class PnmPartNumberListController extends ListController {
         } catch {
             return null;
         }
+    }
+
+    onCopyWithHeaderChange(ev) {
+        this.pnmState.copyWithHeader = ev.target.checked;
+        setCopyWithHeader(this.props.resModel, ev.target.checked);
     }
 
     onDisplayCurrencyChange(ev) {
