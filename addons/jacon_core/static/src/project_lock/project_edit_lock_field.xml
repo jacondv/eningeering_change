@@ -16,7 +16,7 @@
             </button>
             <button t-else="" class="btn btn-sm btn-outline-primary"
                 type="button"
-                t-on-click="openUnlockDialog">
+                t-on-click="unlock">
                 <i class="fa fa-lock me-1"/>Edit
             </button>
         </div>

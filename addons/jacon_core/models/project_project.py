@@ -1,5 +1,5 @@
 from odoo import _, api, fields, models
-from odoo.exceptions import AccessDenied, AccessError, UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 # project.update's own STATUS_COLOR dict (also imported and reused as-is by
 # project.project._compute_last_update_color) has no extension hook - it's a
@@ -218,15 +218,3 @@ class ProjectProject(models.Model):
             },
         }
 
-    def check_edit_password(self, password):
-        """Verify `password` against the current user's own login
-        credentials. Used by the Edit-lock button on the Project form -
-        does not use/require the password of the project's Customer or
-        any other party, only the logged-in user's own account."""
-        self.ensure_one()
-        credential = {'login': self.env.user.login, 'password': password, 'type': 'password'}
-        try:
-            self.env.user._check_credentials(credential, {'interactive': True})
-        except AccessDenied:
-            return False
-        return True

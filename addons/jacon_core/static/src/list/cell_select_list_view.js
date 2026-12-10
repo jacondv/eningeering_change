@@ -9,8 +9,9 @@ import { _t } from "@web/core/l10n/translation";
  * Add `class="o_jacon_cell_select"` to the <list> tag of a view to get it:
  *   - press on a cell and drag: the rectangle of cells under the mouse is selected (not whole rows);
  *   - Shift+click a cell: extends the selection from where it started;
- *   - Ctrl+C: copies the selected cells with the titles of their columns on the first line, as a table
- *     (HTML, for a mail or Word) and as text with tabs (for Excel);
+ *   - Ctrl+C: copies the selected cells, with the titles of their columns on the first line (unless
+ *     turned off for the model, see getCopyWithHeader), as a table (HTML, for a mail or Word) and as
+ *     text with tabs (for Excel);
  *   - Esc, or a click elsewhere: clears the selection.
  * A plain click (no drag) works as before and opens the record.
  *
@@ -23,6 +24,26 @@ const CELL_SELECTOR = "td.o_data_cell";
 const IGNORED_TARGETS = "input, textarea, select, button";
 const SELECTED = "o_jacon_cell_selected";
 const EDGES = { top: "o_jacon_cs_top", bottom: "o_jacon_cs_bottom", left: "o_jacon_cs_left", right: "o_jacon_cs_right" };
+
+// Whether Ctrl+C puts the column titles on the first line: per model, remembered in this browser.
+// On by default; a list can offer a switch for it (e.g. the Part Number list's "Copy with header").
+const COPY_HEADER_STORAGE_PREFIX = "jacon_core.cell_select.copy_header.";
+
+export function getCopyWithHeader(resModel) {
+    try {
+        return localStorage.getItem(COPY_HEADER_STORAGE_PREFIX + resModel) !== "0";
+    } catch {
+        return true;
+    }
+}
+
+export function setCopyWithHeader(resModel, value) {
+    try {
+        localStorage.setItem(COPY_HEADER_STORAGE_PREFIX + resModel, value ? "1" : "0");
+    } catch {
+        // Best-effort: a locked-down browser just won't remember the choice.
+    }
+}
 
 patch(ListRenderer.prototype, {
     setup() {
@@ -282,12 +303,12 @@ patch(ListRenderer.prototype, {
         for (let r = rowFrom; r <= rowTo && r < rows.length; r++) {
             lines.push(rows[r].slice(colFrom, colTo + 1).map((cell) => this.jaconCellText(cell)));
         }
-        return { header, rows: lines };
+        return { header: getCopyWithHeader(this.props.list.resModel) ? header : null, rows: lines };
     },
 
     /** Plain text: columns separated by a tab, rows by a new line (what Excel reads as a grid). */
     jaconGridToText({ header, rows }) {
-        return [header, ...rows].map((line) => line.join("\t")).join("\n");
+        return (header ? [header, ...rows] : rows).map((line) => line.join("\t")).join("\n");
     },
 
     /** A real table, so that Word, Outlook, a mail composer, a wiki... paste it as a table with borders. */
@@ -295,7 +316,7 @@ patch(ListRenderer.prototype, {
         const escape = (text) =>
             text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
         const border = "border:1px solid #999999;padding:3px 6px;";
-        const head = header
+        const head = (header || [])
             .map((title) => `<th style="${border}background-color:#e8eef6;text-align:left;">${escape(title)}</th>`)
             .join("");
         const body = rows
@@ -306,7 +327,7 @@ patch(ListRenderer.prototype, {
             .join("");
         return (
             '<table style="border-collapse:collapse;font-family:Calibri,Arial,sans-serif;font-size:11pt;" ' +
-            `border="1" cellspacing="0" cellpadding="4"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`
+            `border="1" cellspacing="0" cellpadding="4">${header ? `<thead><tr>${head}</tr></thead>` : ""}<tbody>${body}</tbody></table>`
         );
     },
 
@@ -343,7 +364,7 @@ patch(ListRenderer.prototype, {
         document.removeEventListener("copy", onCopy, true);
         box.remove();
         active?.focus?.();
-        const count = grid.rows.length * grid.header.length;
+        const count = grid.rows.length * (grid.rows[0]?.length || 0);
         this.env.services.notification.add(
             copied ? _t("Copied %s cell(s) as a table. Paste them in Excel, Word or an email.", count) : _t("Could not copy."),
             { type: copied ? "success" : "warning" }

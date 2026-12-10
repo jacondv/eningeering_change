@@ -1,6 +1,6 @@
 {
     'name': 'Jacon Core',
-    'version': '19.0.1.5.0',
+    'version': '19.0.1.7.0',
     'category': 'Hidden/Tools',
     'summary': 'Shared, cross-cutting extensions used by multiple Jacon addons',
     'description': """
@@ -26,7 +26,8 @@ Currently provides:
 - Day-month date field widget: a Date field variant that always shows "5 Aug, 2026" (fixed day-before-month) instead of the browser locale's default order or relative wording ("Tomorrow", "In 26 days") - used on the Task Deadline (Kanban card).
 - Resizable column memory: every list view (in any module that depends on jacon_core) remembers column widths the user drags, across browser refreshes.
 - Left-aligned number columns: the Project and Task List views left-align numeric columns and use a darker zebra striping.
-- Edit lock: existing Projects open read-only; an "Edit" button prompts for the current user's own password before unlocking the form, and it re-locks after every save/reload. New (unsaved) Projects are always fully editable.
+- Edit lock: existing Projects open read-only; an "Edit" button unlocks the form (no password), and it re-locks after every save/reload. New (unsaved) Projects are always fully editable.
+- No auto-save on focus loss: system-wide, a form is no longer saved when the browser tab/window loses focus - only when Save is clicked (or when leaving the record).
 - Form layout: system-wide, widens the form sheet and gives the chatter side panel a narrower fixed width, so more of the form is visible without shrinking the chatter down to unreadable. Adds a handle to collapse/expand the chatter on demand.
 - Start Date: an explicit, editable Task field (defaults to the creation date) alongside Deadline - the window an engineer's remaining hours on that task are spread across.
 - Overload warning: assigning a Task (Engineer, Allocated Hours, Start Date, Deadline) warns right on the form if it would push that engineer's combined daily workload over their working-calendar capacity on any day between Start Date and Deadline, and links to a review wizard listing the other tasks contributing to it - each row's New Deadline opens pre-filled with the nearest date that engineer has room, editable before anything is actually saved to the tasks.
@@ -75,8 +76,7 @@ Currently provides:
             'jacon_core/static/src/list/left_align_number_list_view.js',
             'jacon_core/static/src/list/left_align_number_list_view.scss',
             'jacon_core/static/src/list/task_deadline_badge.scss',
-            'jacon_core/static/src/project_lock/project_unlock_dialog.js',
-            'jacon_core/static/src/project_lock/project_unlock_dialog.xml',
+            'jacon_core/static/src/form_no_autosave_patch.js',
             'jacon_core/static/src/project_lock/project_edit_lock_field.js',
             'jacon_core/static/src/project_lock/project_edit_lock_field.xml',
             'jacon_core/static/src/project_lock/project_field_readonly_patch.js',
