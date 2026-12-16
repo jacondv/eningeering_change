@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_jacon_procedure_viewer,jacon.procedure.viewer,model_jacon_procedure,jacon_office.group_jacon_office_viewer,1,0,0,0
+access_jacon_procedure_editor,jacon.procedure.editor,model_jacon_procedure,jacon_office.group_jacon_office_editor,1,1,1,0
+access_jacon_procedure_manager,jacon.procedure.manager,model_jacon_procedure,jacon_office.group_jacon_office_manager,1,1,1,1
+access_jacon_procedure_type_viewer,jacon.procedure.type.viewer,model_jacon_procedure_type,jacon_office.group_jacon_office_viewer,1,0,0,0
+access_jacon_procedure_type_manager,jacon.procedure.type.manager,model_jacon_procedure_type,jacon_office.group_jacon_office_manager,1,1,1,1

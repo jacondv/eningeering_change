@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_jacon_procedures_root" name="Procedures"
+              groups="jacon_office.group_jacon_office_viewer"
+              sequence="20"/>
+    <menuitem id="menu_jacon_procedure" name="Procedures"
+              parent="menu_jacon_procedures_root"
+              action="action_jacon_procedure"
+              sequence="10"/>
+    <menuitem id="menu_jacon_procedures_config" name="Configuration"
+              parent="menu_jacon_procedures_root"
+              groups="jacon_office.group_jacon_office_manager"
+              sequence="90"/>
+    <menuitem id="menu_jacon_procedure_types" name="Procedure Types"
+              parent="menu_jacon_procedures_config"
+              action="action_jacon_procedure_type"
+              groups="jacon_office.group_jacon_office_manager"
+              sequence="10"/>
+</odoo>

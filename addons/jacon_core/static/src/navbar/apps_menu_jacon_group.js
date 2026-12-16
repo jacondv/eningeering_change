@@ -17,6 +17,7 @@ const JACON_APP_MODULES = [
     "jacon_documents",
     "equipment_model",
     "inventor_connector",
+    "jacon_procedures",
 ];
 
 const JACON_APP_ICONS = {
@@ -27,6 +28,7 @@ const JACON_APP_ICONS = {
     jacon_documents: "fa-file-text-o",
     equipment_model: "fa-cubes",
     inventor_connector: "fa-plug",
+    jacon_procedures: "fa-book",
 };
 
 function moduleOf(app) {
