@@ -15,6 +15,7 @@ class ProjectTask(models.Model):
 
     change_id = fields.Many2one('engineering.change', string='Engineering Change',
                                  ondelete='cascade', index=True)
+    action_number = fields.Char(string='No.', readonly=True, copy=False, index=True)
     manager_id = fields.Many2one('res.users', string='Manager', tracking=True,
                                   default=lambda self: self._default_ec_manager_id())
     affected_model_ids = fields.Many2many(
@@ -220,6 +221,7 @@ class ProjectTask(models.Model):
                     raise UserError(_(
                         "Submit the request first: its actions can be added once it has been submitted "
                         "(it gets its Request No and its own project then)."))
+                vals['action_number'] = change._next_action_number()
                 if not vals.get('project_id') and not parent:
                     vals['project_id'] = change.project_id.id
         tasks = super().create(vals_list)

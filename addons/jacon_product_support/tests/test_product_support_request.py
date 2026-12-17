@@ -53,6 +53,19 @@ class TestActionLinkToRequest(TransactionCase):
         self.assertEqual(child.support_request_id, self.request)
         self.assertEqual(child.project_id, self.request.project_id)
         self.assertIn(child, self.request.action_ids)
+        self.assertEqual((self.action.action_number, child.action_number), ('001', '002'))
+
+        child.unlink()
+        next_action = self.env['project.task'].create({
+            'name': 'Next', 'support_request_id': self.request.id})
+
+        self.assertEqual(next_action.action_number, '003')
+
+        other_request = self.env['product.support.request'].create({
+            'title': 'Other', 'job_id': self.request.job_id.id, 'description': '<p>x</p>'})
+        other_action = self.env['project.task'].create({
+            'name': 'Other', 'support_request_id': other_request.id})
+        self.assertEqual(other_action.action_number, '001')
 
     def test_sub_task_created_from_the_parents_sub_tasks_action_joins_too(self):
         child = self.env['project.task'].with_context(

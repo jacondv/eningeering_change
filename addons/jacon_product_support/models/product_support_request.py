@@ -105,6 +105,7 @@ class ProductSupportRequest(models.Model):
     project_id = fields.Many2one('project.project', readonly=True, copy=False,
                                  ondelete='restrict', index=True)
     action_ids = fields.One2many('project.task', 'support_request_id', string='Actions')
+    action_number_next = fields.Integer(default=0, readonly=True, copy=False)
     company_id = fields.Many2one('res.company', default=lambda self: self.env.company)
     active = fields.Boolean(default=True)
 
@@ -115,6 +116,21 @@ class ProductSupportRequest(models.Model):
     # ------------------------------------------------------------
     # Computes & constraints
     # ------------------------------------------------------------
+    def _next_action_number(self):
+        self.ensure_one()
+        self.env.cr.execute(
+            "UPDATE product_support_request "
+            "SET action_number_next = COALESCE(action_number_next, 0) + 1 "
+            "WHERE id = %s RETURNING action_number_next",
+            [self.id],
+        )
+        row = self.env.cr.fetchone()
+        if not row:
+            raise UserError(_(
+                "Cannot assign an action number because the Support Request no longer exists."))
+        self.invalidate_recordset(['action_number_next'])
+        return f'{row[0]:03d}'
+
     @api.depends('state')
     def _compute_resolved_date(self):
         for rec in self:

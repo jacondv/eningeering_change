@@ -93,6 +93,7 @@
                             <field name="action_ids"
                                    context="{'default_support_request_id': id}">
                                 <list editable="bottom" open_form_view="True" default_order="hierarchy_sort_key">
+                                    <field name="action_number" string="No."/>
                                     <field name="name" string="Action" widget="task_title_tree"/>
                                     <field name="user_ids" widget="many2many_avatar_user" optional="show"/>
                                     <field name="date_deadline" optional="show"/>

@@ -333,6 +333,7 @@
                             </div>
                             <field name="task_ids" readonly="not project_id" context="{'default_change_id': id, 'default_affected_model_ids': default_affected_model_ids, 'default_affected_project_ids': default_affected_project_ids}">
                                 <list editable="bottom" decoration-danger="is_overdue" default_order="hierarchy_sort_key">
+                                    <field name="action_number" string="No."/>
                                     <button name="action_open_ec_task_form" type="object"
                                             icon="fa-external-link" title="Open"/>
                                     <field name="include_in_report" widget="boolean_toggle" optional="show"/>

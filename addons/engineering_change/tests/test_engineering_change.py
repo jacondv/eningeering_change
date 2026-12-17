@@ -857,6 +857,26 @@ class TestEngineeringChange(TransactionCase):
         self.assertIn(child, change.task_ids)
         self.assertEqual(change.action_count, 2)
 
+    def test_action_numbers_increase_and_deleted_numbers_are_not_reused(self):
+        change = self._create_submitted_request()
+        Task = self.env['project.task'].with_user(self.user_manager)
+        first = Task.create({'name': 'First', 'change_id': change.id})
+        child = Task.create({'name': 'Child', 'parent_id': first.id})
+        third = Task.create({'name': 'Third', 'change_id': change.id})
+
+        self.assertEqual(
+            (first.action_number, child.action_number, third.action_number),
+            ('001', '002', '003'))
+
+        child.unlink()
+        fourth = Task.create({'name': 'Fourth', 'change_id': change.id})
+
+        self.assertEqual(fourth.action_number, '004')
+
+        other_change = self._create_submitted_request()
+        other_action = Task.create({'name': 'Other', 'change_id': other_change.id})
+        self.assertEqual(other_action.action_number, '001')
+
     def test_sub_task_created_from_the_parents_sub_tasks_action_joins_too(self):
         change = self._create_submitted_request()
         parent = self.env['project.task'].create({'name': 'Parent', 'change_id': change.id})
