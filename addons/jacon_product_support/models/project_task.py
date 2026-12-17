@@ -18,7 +18,9 @@ class ProjectTask(models.Model):
             request_id = vals.get('support_request_id') or parent.support_request_id.id
             if request_id:
                 vals['support_request_id'] = request_id
-                project = Request.browse(request_id).project_id
+                request = Request.browse(request_id)
+                project = request.project_id
                 if project:
                     vals['project_id'] = project.id
+                vals['action_number'] = request._next_action_number()
         return super().create(vals_list)

@@ -143,6 +143,7 @@ class EngineeringChange(models.Model):
         'engineering.change.checklist.line', 'change_id', string='Delivered Goods Checklist',
         domain=[('section', '=', 'delivered_goods')])
     task_ids = fields.One2many('project.task', 'change_id', string='Actions')
+    action_number_next = fields.Integer(default=0, readonly=True, copy=False)
 
     implement_team_ids = fields.Many2many(
         'res.users', 'engineering_change_implement_team_rel', 'change_id', 'user_id',
@@ -278,6 +279,21 @@ class EngineeringChange(models.Model):
     def _compute_request_date(self):
         for rec in self:
             rec.request_date = fields.Date.to_date(rec.create_date) if rec.create_date else False
+
+    def _next_action_number(self):
+        self.ensure_one()
+        self.env.cr.execute(
+            "UPDATE engineering_change "
+            "SET action_number_next = COALESCE(action_number_next, 0) + 1 "
+            "WHERE id = %s RETURNING action_number_next",
+            [self.id],
+        )
+        row = self.env.cr.fetchone()
+        if not row:
+            raise UserError(_(
+                "Cannot assign an action number because the Engineering Change no longer exists."))
+        self.invalidate_recordset(['action_number_next'])
+        return f'{row[0]:03d}'
 
     @api.depends('rpn')
     def _compute_rpn_level(self):

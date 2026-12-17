@@ -398,7 +398,7 @@ Engineering Change (menu gốc)
 - Tab **Related Drawings**: list editable, cột Name/Type/Link hoặc File. Mặc định là Link
 - Tab **Risk Assessment**: RPN (hiển thị kèm badge màu theo `rpn_level`), 3 ô Text lớn (Lead time / Safety / Compliance impact).
 - Tab **Implement Team**: many2many tags widget cho `implement_team_ids`, field `implement_owner_id` (domain giới hạn trong implement_team_ids).
-- Tab **Actions**: list editable bottom, cột Name/Assignee/Manager/Deadline/Status (badge màu theo status, decoration-danger nếu `is_overdue`), mở dòng để thấy sub-tab Evidence bên trong form Action (Many2one popup hoặc list nested).
+- Tab **Actions**: list editable bottom, cột No./Name/Assignee/Manager/Deadline/Status (badge màu theo status, decoration-danger nếu `is_overdue`), mở dòng để thấy sub-tab Evidence bên trong form Action (Many2one popup hoặc list nested). No. tăng dần theo từng EC, bao gồm cả action con; số đã cấp không được dùng lại khi xóa action.
 
 ### 8.3 List view
 
