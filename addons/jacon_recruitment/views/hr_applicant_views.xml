@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_applicant_view_form_comment" model="ir.ui.view">
+        <field name="name">hr.applicant.view.form.comment</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment_skills.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='current_applicant_skill_ids']/ancestor::page" position="after">
+                <page string="Comment" name="jacon_recruitment_comment">
+                    <field name="additional_comment"
+                           placeholder="Add additional comments about this applicant..."/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
