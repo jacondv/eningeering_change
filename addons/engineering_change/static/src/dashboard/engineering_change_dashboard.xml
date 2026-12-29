@@ -57,7 +57,80 @@
                 </div>
 
                 <div class="row mt-3">
-                    <div class="col-lg-6">
+                    <div class="col-12 col-lg-6">
+                        <div class="o_ec_panel">
+                            <h4>Frequently Accessed</h4>
+                            <p class="text-danger" t-if="state.frequentlyAccessedError">
+                                Could not load Frequently Accessed records.
+                            </p>
+                            <p class="text-muted" t-elif="!state.accessHistoryAvailable">
+                                Access history is unavailable in this browser.
+                            </p>
+                            <p class="text-muted" t-elif="!state.frequentlyAccessed.length">
+                                <t t-if="state.hasSavedAccessHistory">Saved access history has no currently accessible records.</t>
+                                <t t-else="">No Engineering Change requests or Actions have been opened from this Dashboard yet.</t>
+                            </p>
+                            <div class="table-responsive o_ec_access_table_wrap" t-else="">
+                                <table class="table table-sm o_ec_table o_ec_access_table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Type</th>
+                                            <th scope="col"
+                                                t-att-aria-sort="state.accessSort.field === 'requestId' ? (state.accessSort.direction === 'asc' ? 'ascending' : 'descending') : 'none'">
+                                                <button class="btn btn-link o_ec_sort_button" type="button"
+                                                        t-on-click="() => this.sortFrequentlyAccessed('requestId')">
+                                                    Request ID
+                                                    <i t-attf-class="fa {{this.accessSortIcon('requestId')}} ms-1"/>
+                                                </button>
+                                            </th>
+                                            <th scope="col">Name</th>
+                                            <th scope="col" class="text-end"
+                                                t-att-aria-sort="state.accessSort.field === 'count' ? (state.accessSort.direction === 'asc' ? 'ascending' : 'descending') : 'none'">
+                                                <button class="btn btn-link o_ec_sort_button" type="button"
+                                                        t-on-click="() => this.sortFrequentlyAccessed('count')">
+                                                    Accesses
+                                                    <i t-attf-class="fa {{this.accessSortIcon('count')}} ms-1"/>
+                                                </button>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="sortedFrequentlyAccessed" t-as="record"
+                                            t-key="record.model + ':' + record.id"
+                                            t-on-click="() => this.openFrequentlyAccessed(record)">
+                                            <td><t t-esc="record.type"/></td>
+                                            <td><t t-esc="record.requestId"/></td>
+                                            <td><t t-esc="record.name"/></td>
+                                            <td class="text-end"><t t-esc="record.count"/></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                        <div class="o_ec_panel">
+                            <h4>My Open Tasks</h4>
+                            <p class="text-muted" t-if="!state.data.my_open_tasks.length">
+                                No open tasks assigned to you.
+                            </p>
+                            <table class="table table-sm o_ec_table" t-else="">
+                                <tbody>
+                                    <tr t-foreach="state.data.my_open_tasks" t-as="task" t-key="task.id"
+                                        t-on-click="() => this.openTask(task.id)"
+                                        t-attf-class="{{task.is_overdue ? 'o_ec_row_overdue' : ''}}">
+                                        <td><t t-esc="task.name"/></td>
+                                        <td><t t-esc="task.change_id ? task.change_id[1] : ''"/></td>
+                                        <td><t t-esc="task.date_deadline"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-12 col-lg-4">
                         <div class="o_ec_panel">
                             <h4>Requests by State</h4>
                             <t t-foreach="state.data.state_counts" t-as="item" t-key="item.key">
@@ -71,7 +144,7 @@
                             </t>
                         </div>
                     </div>
-                    <div class="col-lg-6">
+                    <div class="col-12 col-lg-4">
                         <div class="o_ec_panel">
                             <h4>Request Type</h4>
                             <t t-foreach="state.data.type_counts" t-as="item" t-key="item.key">
@@ -95,10 +168,7 @@
                             </t>
                         </div>
                     </div>
-                </div>
-
-                <div class="row mt-3">
-                    <div class="col-lg-6">
+                    <div class="col-12 col-lg-4">
                         <div class="o_ec_panel">
                             <h4>Task Progress</h4>
                             <div class="o_ec_progress_wrap">
@@ -122,26 +192,6 @@
                                 <div class="o_ec_kpi_value"><t t-esc="state.data.overdue_tasks"/></div>
                                 <div class="o_ec_kpi_label">Overdue Tasks</div>
                             </div>
-                        </div>
-                    </div>
-
-                    <div class="col-lg-6">
-                        <div class="o_ec_panel">
-                            <h4>My Open Tasks</h4>
-                            <p class="text-muted" t-if="!state.data.my_open_tasks.length">
-                                No open tasks assigned to you.
-                            </p>
-                            <table class="table table-sm o_ec_table" t-else="">
-                                <tbody>
-                                    <tr t-foreach="state.data.my_open_tasks" t-as="task" t-key="task.id"
-                                        t-on-click="() => this.openTask(task.id)"
-                                        t-attf-class="{{task.is_overdue ? 'o_ec_row_overdue' : ''}}">
-                                        <td><t t-esc="task.name"/></td>
-                                        <td><t t-esc="task.change_id ? task.change_id[1] : ''"/></td>
-                                        <td><t t-esc="task.date_deadline"/></td>
-                                    </tr>
-                                </tbody>
-                            </table>
                         </div>
                     </div>
                 </div>

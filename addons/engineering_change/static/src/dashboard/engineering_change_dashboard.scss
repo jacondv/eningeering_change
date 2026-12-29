@@ -150,6 +150,23 @@
         }
     }
 
+    .o_ec_sort_button {
+        color: inherit;
+        font-weight: 600;
+        padding: 0;
+        text-decoration: none;
+
+        &:hover {
+            color: inherit;
+            text-decoration: underline;
+        }
+    }
+
+    .o_ec_access_table_wrap {
+        max-height: 360px;
+        overflow: auto;
+    }
+
     .o_ec_state_badge {
         background: #7c7bad;
         color: #fff;
