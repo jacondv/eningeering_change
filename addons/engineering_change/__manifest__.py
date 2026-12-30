@@ -49,6 +49,9 @@ Features:
             'engineering_change/static/src/list/collapsible_many2many_tags_field.js',
             'engineering_change/static/src/record_link_type.js',
         ],
+        'web.qunit_suite_tests': [
+            'engineering_change/static/tests/dashboard_access_history_tests.js',
+        ],
     },
     'installable': True,
     'application': True,
